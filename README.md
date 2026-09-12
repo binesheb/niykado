@@ -27,6 +27,12 @@ Repository documentation follows [Semantic Versioning](https://semver.org/):
 
 The current documentation baseline is **0.1.1**.
 
+## Validation and releases
+
+There is currently no application build, test suite, CI workflow, or published GitHub release for this repository. Changes to the documentation baseline are therefore reviewed directly from the repository history rather than presented as software releases.
+
+If implementation is restored in the future, add appropriate automated validation and a versioned release process before treating restored components as deployable software.
+
 ## Updating
 
 Because this repository is currently documentation-only, automatic runtime updates do not apply yet. When deployable software is added, its platform-specific automatic update mechanism must be documented alongside it.
