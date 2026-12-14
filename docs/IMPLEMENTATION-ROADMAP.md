@@ -123,3 +123,39 @@ Review this roadmap during every engineering audit and before significant releas
 | Date | Review | Result |
 |---|---|---|
 | 2026-12-14 | Common roadmap baseline created | Project-specific implementation and security state remains NOT ASSESSED pending evidence-based audit |
+
+
+## 12. Evidence-based repository assessment — 2026-12-15
+
+### Confirmed project state
+
+The README identifies this as a historical, documentation-only repository retained as a public project reference. It states that the available source history is limited to the initial repository commit and that there is no application build, test suite, CI workflow, or published GitHub release. The repository changelog records documentation baseline 0.1.1 dated 2026-08-20. The repository's current purpose is therefore archival/reference maintenance, not an active deployable software product.
+
+### Applicability decisions
+
+- Web/API ASVS verification: **NOT APPLICABLE to the currently documented repository contents**; reassess if executable web/API components are restored.
+- Firmware/device controls: **NOT ASSESSED / NOT CURRENTLY APPLICABLE based on the documented contents**; historical project context alone is not evidence of firmware stored here.
+- Build, SCA, container/IaC, SBOM, signing and runtime security gates: **NOT APPLICABLE to the current documentation-only baseline**, but must be introduced before any executable component is treated as releasable.
+- Documentation integrity, provenance, review and version history remain applicable.
+
+### Findings and tasks
+
+| ID | Severity | Confidence | Status | Evidence and impact | Remediation / verification | Residual risk |
+|---|---|---|---|---|---|---|
+| NIYKADO-DOC-001 | Low | High | OPEN | README.md states documentation-only, no CI/test/build/release; changelog identifies 0.1.1. No automated documentation validation is described in those files. Future edits may introduce broken links or malformed Markdown unnoticed. | Add lightweight Markdown/link validation only if the documentation footprint justifies it; verify on a clean checkout and record the CI result. | Low while repository remains reference-only. |
+| NIYKADO-GOV-001 | Low | High | OPEN | README.md and CHANGELOG.md define scope/versioning/update policy. No separate SECURITY.md or architecture document was found at the checked paths; no application architecture is currently documented as necessary. | Keep this roadmap canonical. Add SECURITY.md or ADRs only if a concrete security policy or design decision warrants a separate document. Verify links and consistency with README. | Low; scope may change if implementation is restored. |
+
+### Traceability and release gates
+
+- Requirements/PRD: no separate PRD was found in the inspected paths; for the current archival purpose, README.md is the project brief. A product PRD is not justified unless active development resumes.
+- Architecture/ADRs: no architecture document was found at docs/ARCHITECTURE.md. No software architecture should be invented for a documentation-only repository.
+- Tests/CI: README explicitly reports none. This is an acknowledged non-applicability for the current baseline, not a passed test gate.
+- Deployment/operations: README documents safe manual Git update, pinned revision checkout and return to a prior revision. No runtime deployment exists according to README.
+- Owners: not assigned; no owner is inferred.
+- Release gate for documentation-only changes: review diff, validate Markdown/links where practical, update changelog/version only for meaningful changes, and verify tagged revision if a release is created.
+
+### Review limitations
+
+This assessment retrieved README.md, CHANGELOG.md and this canonical roadmap. Attempts to retrieve ROADMAP.md, SECURITY.md and docs/ARCHITECTURE.md returned 404. A root directory listing request also returned 404 through the available fetch route. No full Git history inspection, code scan, dependency scan, secret scan, CI run or external deployment inspection was performed. No finding is VERIFIED.
+
+| 2026-12-15 | Targeted documentation-only assessment | Current archival scope confirmed from README and changelog; no executable security posture asserted |
